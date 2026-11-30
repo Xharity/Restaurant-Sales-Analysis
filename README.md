@@ -1,174 +1,70 @@
-# Restaurant-Orders-Analysis
+# Restaurant Orders and Menu Performance (Q1 2023)
 
-## **Restaurant Orders Report**
+**Charity Umoh, Business Analyst | Business Intelligence**
 
-# Project Overview
+Three months of orders for a restaurant serving four cuisines: $159,218 in revenue from 5,370 orders. The owner wanted to know **which dishes earn their place on the menu, who the best customers are, and which cuisine to grow next.**
 
-This project aims to analyze restaurant order datasets using SQL and visualization tools to derive insights into customer behavior, popular menu items, peak hours, and operational efficiencies. Key analyses include identifying top-selling and least selling items, understanding customer ordering patterns, evaluating sales trends, and optimizing promotional strategies and development of most preferred cuisine. The datasets utilized encompass orders, menu items, orders information, and price enabling comprehensive data-driven decision-making in restaurant operations
+![Cuisine spend](images/cuisine_spend.png)
 
+---
+
+## The short answer
+
+Italian is the cuisine to grow. It brings in the most revenue from fewer orders, and the highest spending customers lean on it even more. Asian dishes are the reliable volume engine. Mexican has the most menu space for the least return and is the first place to trim.
+
+## Headline numbers
+
+| Revenue | Orders | Items sold | Average order value | Items per order |
+|---|---|---|---|---|
+| $159,218 | 5,370 | 12,097 | $29.65 | 2.25 |
+
+## Key findings
+
+**1. Italian earns the most from the fewest items.**
+Italian is 31.1% of revenue but only 24.4% of items sold, because it has the highest average price ($16.78). Among the top 10% of orders by spend, Italian rises to 36.3% of revenue.
+
+**2. Asian is the volume engine.**
+Asian dishes are the most ordered (28.7% of items) and earn the most per menu item ($5,840 each). The Korean Beef Bowl is the single biggest earner on the menu at $10,555.
+
+**3. Mexican takes the most menu space for the least return.**
+Mexican has 9 dishes on the menu but earns only $3,866 per dish, the lowest of any cuisine. Three of the five lowest earning items are Mexican, including the Chicken Tacos, which is the least ordered item at 123 orders.
+
+**4. Popular is not the same as profitable.**
+The Hamburger is the most ordered item (622) and Edamame is second (620). But at $5.00, Edamame earns less than a third of what the Korean Beef Bowl brings in from a similar number of orders.
+
+**5. Two rushes drive the day.**
+Lunch (12:00 to 13:59) accounts for 23.1% of orders and early dinner (17:00 to 18:59) another 22.7%.
+
+**6. Monday is the busiest day, Wednesday the quietest.**
+Monday averages 68.1 orders per trading day against 52.5 on Wednesday.
+
+## What I would recommend
+
+These are proposals for discussion, based on what the data shows.
+
+1. **Develop more Italian dishes.** It is what the highest value customers choose, and it carries the highest price point.
+2. **Protect and promote the Asian bestsellers.** Keep the Korean Beef Bowl and Tofu Pad Thai prominent on the menu.
+3. **Trim the Mexican menu.** Review the Chicken Tacos, Cheese Quesadillas and Chips & Guacamole first. Fewer, stronger dishes would cut prep and waste.
+4. **Pair low price favourites with higher value dishes.** Edamame and Fries are ordered often; offering them as add-ons to a main can lift order value.
+5. **Fix order capture at the till.** 137 order lines (1.1%) have no item recorded, and 27 orders contain nothing at all. That is lost revenue visibility.
+
+## Dashboard
 
 ![Dashboard](https://github.com/Xharity/Restaurant-Sales-Analysis/assets/173803485/a73ad9b0-ea34-4f20-8709-ee9969423878)
 
-Dashboard Link ()
+## How I built it
 
-## Data Sources
+| Step | What I did |
+|---|---|
+| Data | Two tables: `menu_items` (32 dishes, 4 cuisines, prices) and `order_details` (12,234 order lines, 1 January to 31 March 2023). |
+| Checks | Joined the tables on item ID. Found 137 lines with no item recorded and excluded them from revenue, keeping them visible as a data quality finding. |
+| SQL | SQL Server joins, aggregations, window functions (`NTILE`, `SUM() OVER`) and CTEs for item, cuisine, customer spend and timing analysis. All queries are in [`sql/restaurant_analysis.sql`](sql/restaurant_analysis.sql). |
+| Power BI | Cuisine and item performance, order timing, and high value order profile. |
 
-The dataset used for this analysis is the restaurant dataset file containing information about the restaurant order details made by the company 
+**Method note.** "Top 10% of orders" means the 535 orders with the highest total spend (the top decile of the 5,343 orders that contain items). Weekday comparisons use orders per trading day.
 
-## Tools
+---
 
-- Excel [download here] (link)
-- SQL
-- PowerBI
-     - [Dashboard Link](https://github.com/Xharity/Restaurant-Sales-Analysis/assets/173803485/a73ad9b0-ea34-4f20-8709-ee9969423878)
+**Tools:** SQL Server, Power BI, Excel
 
-# Data Cleaning/ preparation
-
-In the initial data preparation phase, we performed the following tasks
-
-1. Data loading and inspection 
-2. Data transformation and merging tables 
-3. Data cleaning and formatting 
-
-
-
-# *Business Questions*
-
-1.What were the least and most ordered items? What categories were they in?
-
-2.What do the highest spend orders look like? Which items did they buy and how much did they spend?
-
-3. Were there certain times that had more or less orders?
-
-4. Which cuisines should we focus on developing more menu items for based on the data?
-
-## Data Analysis using SQL 
-
-1. View the menu_items table and write a query to find the number of items on the menu
-
-```select count(menu_item_id) as "total no of items" from menu_items```
-
-2. What are the least and most expensive items on the menu 
-
-```SELECT TOP 1 item_name, price FROM menu_items ORDER BY price DESC```
-
-3. How many Italian dishes are on the menu
-
-`select count(item_name) as 'no of dishes', category from menu_items 
-where category like 'ITA%'
-Group by category`
-
-4. What are the least and most expensive Italian dishes on the menu
-
-` select top 1 item_name, category from menu_items
- where category like 'ITA%'
- order by price desc`
-
- `select top 1 item_name, category from menu_items
- where category like 'ITA%'
- order by price asc`
- 
-5. How many dishes are in each category? What is the average dish price within each category
-
-`SELECT COUNT(item_name) AS dish_count, category
-FROM menu_items
-GROUP BY category`
-
-`SELECT category, ROUND(AVG(price),2)  AS Average_dish_price FROM menu_items
-GROUP  BY category
-ORDER BY AVG(price) DESC`
-
-6. View the order_details table. What is the date range of the table?
-
-`SELECT * FROM order_details`
-
-`SELECT MIN(order_date) AS start_date, MAX(order_date) AS end_date FROM order_details`
-
-7. How many orders were made within this date range?
-
-`SELECT DISTINCT COUNT(order_id) AS Total_Order FROM order_details`
-
-8. How many items were ordered within this date range?
-
-`SELECT menu_item_id, COUNT(item_id)
-FROM menu_items m
-JOIN order_details o
-ON m.menu_item_id = o.item_id
-GROUP BY menu_item_id`
-
-`SELECT COUNT(item_id) AS Total_item_ordered
-FROM order_details`
-
-9.  Which orders had the most number of items?
-
-`SELECT order_id, COUNT(item_id) as 'item_count'
-FROM order_details
-GROUP BY order_id
-ORDER BY COUNT(item_id) DESC`
-
-10. How many orders had more than 12 items?
-
-`SELECT order_id, COUNT(item_id)
-FROM order_details
-GROUP BY order_id
-HAVING COUNT(item_id) > 12
-ORDER BY COUNT(item_id) DESC`
-
-`SELECT SUM(sub.total_orders) as 'total_orders_above_12'
-FROM (
-    SELECT COUNT(order_id) as 'total_orders'
-    FROM order_details
-    GROUP BY order_id
-    HAVING COUNT(*) > 12
-) as sub`
-
-11. Combine the menu_items and order_details tables into a single table
-
-`SELECT * FROM 
-order_details o
-INNER JOIN menu_items m
-ON m.menu_item_id = o.item_id`
-
-12. What were the least and most ordered items? What categories were they in?
-Which menu are doing well?
-
-`SELECT top 5 m.category, m.item_name, COUNT(o.order_id) 
-FROM menu_items m
-JOIN order_details o
-ON m.menu_item_id = o.item_id
-GROUP BY m.category, m.item_name
-ORDER BY COUNT(order_id) ASC`
-
-`SELECT Top 5 m.category, m.item_name, COUNT(o.order_id) 
-FROM menu_items m
-JOIN order_details o
-ON m.menu_item_id = o.item_id
-GROUP BY m.category, m.item_name
-ORDER BY COUNT(order_id) DESC
-
-13. What were the top 5 orders that spent the most money?
-
-`SELECT  top 5 o.order_id, SUM(m.price) Total_Spent
-FROM menu_items m
-JOIN order_details o
-ON m.menu_item_id = o.item_id
-GROUP BY o.order_id 
-ORDER BY Total_Spent DESC`
-
-14. View the details of the highest spend order. Which specific items were purchased?
-
-`SELECT category, COUNT(item_id) AS Number_of_Items
-FROM menu_items m
-JOIN order_details o
-ON m.menu_item_id = o.item_id
-WHERE order_id = 440
-GROUP BY category`
-
-15. View the details of the top 5 highest spend orders
-
-`SELECT order_id, category, COUNT(item_id) AS Number_of_Items
-FROM menu_items m
-JOIN order_details o
-ON m.menu_item_id = o.item_id
-WHERE order_id IN(440,2075,1957,330,2675)
-GROUP BY category, order_id`
+[Connect with me on LinkedIn](https://www.linkedin.com/in/umoh-charity-7065a5105/)
