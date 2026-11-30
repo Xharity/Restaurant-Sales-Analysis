@@ -1,0 +1,57 @@
+// =====================================================================
+// Restaurant Menu and Sales Analytics: DAX measures
+// Model: fact_order_line with dim_date, dim_hour, dim_menu_item
+// Lines with no item recorded point to dim_menu_item[menu_item_key] = -1
+// =====================================================================
+
+Revenue = SUM ( fact_order_line[line_revenue] )
+
+Orders = DISTINCTCOUNT ( fact_order_line[order_id] )
+
+Items Sold =
+CALCULATE ( COUNTROWS ( fact_order_line ), dim_menu_item[menu_item_key] <> -1 )
+
+Average Order Value = DIVIDE ( [Revenue], [Orders] )
+
+Items per Order = DIVIDE ( [Items Sold], [Orders] )
+
+Share of Revenue =
+DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( dim_menu_item ) ) )
+
+Share of Items =
+DIVIDE ( [Items Sold], CALCULATE ( [Items Sold], ALLSELECTED ( dim_menu_item ) ) )
+
+Trading Days = DISTINCTCOUNT ( fact_order_line[date_key] )
+
+Orders per Trading Day = DIVIDE ( [Orders], [Trading Days] )
+
+Revenue per Trading Day = DIVIDE ( [Revenue], [Trading Days] )
+
+// Menu engineering class, evaluated per dish against the menu medians
+Menu Median Orders =
+MEDIANX ( ALL ( dim_menu_item[item_name] ), [Items Sold] )
+
+Menu Median Price =
+CALCULATE ( MEDIAN ( dim_menu_item[price] ), ALL ( dim_menu_item ), dim_menu_item[menu_item_key] <> -1 )
+
+Menu Class =
+VAR o = [Items Sold]
+VAR p = MAX ( dim_menu_item[price] )
+RETURN SWITCH ( TRUE (),
+    o >= [Menu Median Orders] && p >= [Menu Median Price], "Star",
+    o >= [Menu Median Orders], "Workhorse",
+    p >= [Menu Median Price], "Puzzle",
+    "Dog" )
+
+Lines Not Recorded =
+CALCULATE ( COUNTROWS ( fact_order_line ), dim_menu_item[menu_item_key] = -1 )
+
+-- Calculated column on dim_menu_item (used as an axis, so a column, not a measure)
+dim_menu_item[Price Band] =
+SWITCH ( TRUE (),
+    dim_menu_item[price] < 10, "Under $10",
+    dim_menu_item[price] < 15, "$10 to $14.99",
+    "$15 and over" )
+
+Dish Popularity Rank =
+RANKX ( ALL ( dim_menu_item[item_name] ), [Items Sold], , DESC, Dense )

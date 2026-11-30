@@ -1,70 +1,85 @@
-# Restaurant Orders and Menu Performance (Q1 2023)
+# Restaurant Menu and Sales Analytics
 
 **Charity Umoh, Business Analyst | Business Intelligence**
 
-Three months of orders for a restaurant serving four cuisines: $159,218 in revenue from 5,370 orders. The owner wanted to know **which dishes earn their place on the menu, who the best customers are, and which cuisine to grow next.**
+A menu and sales review of **5,370 orders** ($159,218) from a four cuisine restaurant, January to March 2023. I modelled the order lines and menu as a star schema, answered each question with SQL, reconciled every reported figure in Python, and wrote it up as a three page brief for the owner, delivered as an editable PowerPoint file.
 
-![Cuisine spend](images/cuisine_spend.png)
+**The questions:** which dishes earn their place on the menu, who the best customers are, and when the restaurant is quiet.
+
+![Executive brief, page 1](images/brief_page1.png)
+
+[Download the full brief (PowerPoint, editable)](report/executive_brief.pptx)
 
 ---
 
-## The short answer
+## What the data shows
 
-Italian is the cuisine to grow. It brings in the most revenue from fewer orders, and the highest spending customers lean on it even more. Asian dishes are the reliable volume engine. Mexican has the most menu space for the least return and is the first place to trim.
+| Theme | Finding | Evidence |
+|---|---|---|
+| Cuisine | Italian dishes earned more per item sold | 24% of items sold, 31% of revenue |
+| Menu performance | Nine dishes generated 43% of revenue | 7 dishes below both menu benchmarks (362 orders, $13.95) generated 11% |
+| Highest-spending orders | Italian made up a larger share of the highest-spending orders | 36% of revenue in the top 10% of orders, 31% across all orders |
+| Order size | Orders of five or more items generated 13% of revenue | 3% of orders; 38% of orders contained a single item |
+| Lunch demand | Tuesday and Wednesday lunch averaged 45% fewer orders | 10.7 orders per day against 19.6 on other days |
+| Dish revenue | Korean Beef Bowl led dish revenue at $10,555 | More than seven times Chicken Tacos, the lowest at $1,470 |
+| Monthly orders | Daily order volume held steady across the quarter | 59.5, 60.2 and 59.4 orders per trading day |
+| Weekday orders | Wednesday averaged 23% fewer orders than Monday | 52.5 against 68.1 orders per trading day |
+| Hourly orders | Noon and 5 p.m. were the busiest hours | 647 and 623 orders; 357 at 3 p.m. |
+| Cuisine volume | Asian dishes sold the most items, while Italian led revenue | Asian 3,470 items; Italian earned 42% more than Mexican on almost the same number of items |
+| Most ordered dishes | Hamburger and Edamame were almost tied for first | 622 and 620 times |
+| Price bands | Dishes priced at $15 or more generated 41% of revenue | 31% of items sold |
 
-## Headline numbers
+## Proposed actions
 
-| Revenue | Orders | Items sold | Average order value | Items per order |
-|---|---|---|---|---|
-| $159,218 | 5,370 | 12,097 | $29.65 | 2.25 |
+1. **Run a four-week midweek lunch offer** on Tuesday and Wednesday. Compare orders per day with the 10.7 baseline and track revenue and contribution after discounts.
+2. **Review the seven dishes below both benchmarks**, starting with Chicken Tacos, Potstickers and Chips & Guacamole. Check ingredient cost and contribution per dish before changing the recipe, price or menu placement.
+3. **Feature an existing Italian dish** and track average order value and contribution per order.
+4. **Test suggesting a side or drink** with a main dish and track how often customers add one.
+5. **Compare staffing with orders by hour and weekday** to see where the busiest shifts need more cover.
+6. **Check how 137 order lines were created at the till** without a menu item, and link each sale line to the correct item.
 
-## Key findings
+![Executive brief, page 2: sales patterns](images/brief_page2.png)
 
-**1. Italian earns the most from the fewest items.**
-Italian is 31.1% of revenue but only 24.4% of items sold, because it has the highest average price ($16.78). Among the top 10% of orders by spend, Italian rises to 36.3% of revenue.
+![Executive brief, page 3: findings, actions and data model](images/brief_page3.png)
 
-**2. Asian is the volume engine.**
-Asian dishes are the most ordered (28.7% of items) and earn the most per menu item ($5,840 each). The Korean Beef Bowl is the single biggest earner on the menu at $10,555.
-
-**3. Mexican takes the most menu space for the least return.**
-Mexican has 9 dishes on the menu but earns only $3,866 per dish, the lowest of any cuisine. Three of the five lowest earning items are Mexican, including the Chicken Tacos, which is the least ordered item at 123 orders.
-
-**4. Popular is not the same as profitable.**
-The Hamburger is the most ordered item (622) and Edamame is second (620). But at $5.00, Edamame earns less than a third of what the Korean Beef Bowl brings in from a similar number of orders.
-
-**5. Two rushes drive the day.**
-Lunch (12:00 to 13:59) accounts for 23.1% of orders and early dinner (17:00 to 18:59) another 22.7%.
-
-**6. Monday is the busiest day, Wednesday the quietest.**
-Monday averages 68.1 orders per trading day against 52.5 on Wednesday.
-
-## What I would recommend
-
-These are proposals for discussion, based on what the data shows.
-
-1. **Develop more Italian dishes.** It is what the highest value customers choose, and it carries the highest price point.
-2. **Protect and promote the Asian bestsellers.** Keep the Korean Beef Bowl and Tofu Pad Thai prominent on the menu.
-3. **Trim the Mexican menu.** Review the Chicken Tacos, Cheese Quesadillas and Chips & Guacamole first. Fewer, stronger dishes would cut prep and waste.
-4. **Pair low price favourites with higher value dishes.** Edamame and Fries are ordered often; offering them as add-ons to a main can lift order value.
-5. **Fix order capture at the till.** 137 order lines (1.1%) have no item recorded, and 27 orders contain nothing at all. That is lost revenue visibility.
-
-## Dashboard
-
-![Dashboard](https://github.com/Xharity/Restaurant-Sales-Analysis/assets/173803485/a73ad9b0-ea34-4f20-8709-ee9969423878)
+---
 
 ## How I built it
 
-| Step | What I did |
-|---|---|
-| Data | Two tables: `menu_items` (32 dishes, 4 cuisines, prices) and `order_details` (12,234 order lines, 1 January to 31 March 2023). |
-| Checks | Joined the tables on item ID. Found 137 lines with no item recorded and excluded them from revenue, keeping them visible as a data quality finding. |
-| SQL | SQL Server joins, aggregations, window functions (`NTILE`, `SUM() OVER`) and CTEs for item, cuisine, customer spend and timing analysis. All queries are in [`sql/restaurant_analysis.sql`](sql/restaurant_analysis.sql). |
-| Power BI | Cuisine and item performance, order timing, and high value order profile. |
+| Layer | What it does | Files |
+|---|---|---|
+| **Database** | Star schema in DuckDB: `fact_order_line` (12,234 rows) with `dim_date`, `dim_hour` and `dim_menu_item`. Missing items point to a "not recorded" member, so nothing is dropped | [`sql/01_create_schema.sql`](sql/01_create_schema.sql), [`sql/02_load_from_staging.sql`](sql/02_load_from_staging.sql) |
+| **SQL** | 11 views, one per question, using CTEs and window functions (`NTILE`, `RANK`, `MEDIAN`, `SUM() OVER`) | [`sql/03_analysis_views.sql`](sql/03_analysis_views.sql) |
+| **Data quality** | 6 checks: 4 blocking, 2 flagged source issues | [`sql/04_data_quality_checks.sql`](sql/04_data_quality_checks.sql) |
+| **Python** | Build pipeline, 57 figure reconciliation, charts, data model diagram, brief (HTML preview and PowerPoint) | [`python/`](python/) |
+| **Power BI** | Model export, DAX measures (including the menu engineering class), theme and layout | [`powerbi/`](powerbi/) |
 
-**Method note.** "Top 10% of orders" means the 535 orders with the highest total spend (the top decile of the 5,343 orders that contain items). Weekday comparisons use orders per trading day.
+![Data model](images/model_restaurant.png)
+
+### Run it
+
+```bash
+pip install duckdb pandas matplotlib playwright
+cd python
+python build_database.py      # builds data/restaurant.duckdb, runs quality checks, exports data/model/*.csv
+python validate_findings.py   # 57 figures; exits 1 on any mismatch
+python make_charts.py
+python draw_data_model.py     # Power BI model view style, needs Playwright + Chrome
+python build_brief.py         # HTML preview + report/brief_content.json
+python render_brief.py        # page images for this README
+node build_pptx.js            # report/executive_brief.pptx (needs pptxgenjs and sharp)
+```
+
+### Data notes
+
+- Menu benchmarks are the median dish: 362 orders and $13.95. Nine dishes are at or above both; seven are below both.
+- Lunch is orders placed from 11 a.m. to 2 p.m. Orders per day divide by trading days for each weekday (13 of each, 12 Saturdays). Orders were recorded on all 90 days.
+- The top 10% of orders is the first decile by spend (535 of the 5,343 orders that contain items).
+- 137 order lines have no item recorded and 27 orders contain nothing else. They are kept in the model and excluded from item and cuisine figures.
+- Typefaces: Libre Caslon Text and Work Sans, under the SIL Open Font License, in `assets/fonts`.
 
 ---
 
-**Tools:** SQL Server, Power BI, Excel
+**Tools:** SQL (DuckDB), Python (pandas, matplotlib), Power BI, Excel
 
 [Connect with me on LinkedIn](https://www.linkedin.com/in/umoh-charity-7065a5105/)

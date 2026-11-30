@@ -1,0 +1,328 @@
+{
+ "pages": [
+  {
+   "kpis": [
+    {
+     "label": "Revenue",
+     "value": "$159,218",
+     "sub": "January to March 2023",
+     "icon": "money",
+     "alert": false
+    },
+    {
+     "label": "Orders",
+     "value": "5,370",
+     "sub": "90 trading days",
+     "icon": "receipt",
+     "alert": false
+    },
+    {
+     "label": "Average order",
+     "value": "$29.65",
+     "sub": "2.25 items per order",
+     "icon": "bag",
+     "alert": false
+    },
+    {
+     "label": "9 dishes generated",
+     "value": "43%",
+     "sub": "of total revenue",
+     "icon": "star",
+     "alert": false
+    },
+    {
+     "label": "7 dishes generated",
+     "value": "11%",
+     "sub": "below both menu benchmarks",
+     "icon": "down",
+     "alert": true
+    },
+    {
+     "label": "Tue and Wed lunch",
+     "value": "45% lower",
+     "sub": "10.7 orders a day against 19.6",
+     "icon": "clock",
+     "alert": true
+    }
+   ],
+   "cards": [
+    {
+     "kicker": "Cuisine",
+     "title": "Italian dishes earned more per item sold",
+     "sub": "Share of items sold against share of revenue, by cuisine",
+     "img": "01_cuisine.png",
+     "story": "Italian dishes accounted for 24% of items sold and 31% of revenue. American dishes accounted for 23% of items sold and 18% of revenue. The difference shows how the mix of dishes and their prices affect what each cuisine brings in.",
+     "alert": false,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Menu performance",
+     "title": "Nine dishes generated 43% of revenue",
+     "sub": "Each dish by times ordered and price, split at the menu benchmarks (362 orders, $13.95)",
+     "img": "02_menu_matrix.png",
+     "story": "Nine dishes met or exceeded both menu benchmarks of 362 orders and a $13.95 price. Seven fell below both benchmarks and generated 11% of revenue. Review those seven using ingredient cost and contribution per dish before deciding what to change.",
+     "alert": true,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Highest-spending orders",
+     "title": "Italian made up a larger share of the highest-spending orders",
+     "sub": "Revenue mix of the top 10% of orders by spend, against all orders",
+     "img": "03_top_orders.png",
+     "story": "Italian dishes accounted for 36% of revenue in the top 10% of orders by spend, compared with 31% across all orders. Test featuring an existing Italian dish and track whether average order value rises.",
+     "alert": false,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Order size",
+     "title": "Orders of five or more items generated 13% of revenue",
+     "sub": "Share of orders and share of revenue, by items per order",
+     "img": "04_basket.png",
+     "story": "These orders made up just 3% of all orders, while 38% contained a single item. Test a side or drink suggestion on single-item orders and track how often customers add one.",
+     "alert": false,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Lunch demand",
+     "title": "Tuesday and Wednesday lunch averaged 45% fewer orders",
+     "sub": "Average orders per trading day, by weekday and hour",
+     "img": "05_heatmap.png",
+     "story": "Lunch averaged 10.7 orders per day on Tuesday and Wednesday, compared with 19.6 on other days. The gap was visible at noon and 1 p.m., when Tuesday and Wednesday averaged about four orders an hour against seven to nine on other days.",
+     "alert": true,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Dish revenue",
+     "title": "Korean Beef Bowl led dish revenue at $10,555",
+     "sub": "Revenue for the five highest and five lowest earning dishes",
+     "img": "06_top_bottom.png",
+     "story": "Korean Beef Bowl earned more than seven times as much as Chicken Tacos, the lowest-revenue dish at $1,470. Three of the five lowest-revenue dishes were Mexican. Use the dish-level results to guide the review.",
+     "alert": true,
+     "aspect": 0.5
+    }
+   ],
+   "where": "Restaurant orders, January to March 2023",
+   "title": "Italian draws the biggest spenders. Midweek lunches run at about half the usual pace.",
+   "lede": "The restaurant took 5,370 orders worth $159,218 from January to March 2023. Italian dishes accounted for 24% of items sold and 31% of revenue. Their revenue share rose to 36% in the highest-spending 10% of orders. Nine dishes generated 43% of total revenue. The clearest gap in demand was Tuesday and Wednesday lunch, averaging 10.7 orders per day compared with 19.6 on other days."
+  },
+  {
+   "kpis": [
+    {
+     "label": "Items sold",
+     "value": "12,097",
+     "sub": "across 32 dishes",
+     "icon": "plate",
+     "alert": false
+    },
+    {
+     "label": "Orders a day",
+     "value": "59.7",
+     "sub": "average over 90 trading days",
+     "icon": "daily",
+     "alert": false
+    },
+    {
+     "label": "Busiest hour",
+     "value": "12:00",
+     "sub": "647 orders, 12% of all orders",
+     "icon": "clock",
+     "alert": false
+    },
+    {
+     "label": "Busiest day",
+     "value": "Monday",
+     "sub": "68.1 orders a trading day",
+     "icon": "calendar",
+     "alert": false
+    },
+    {
+     "label": "Quietest day",
+     "value": "Wednesday",
+     "sub": "52.5 a day, 23% below Monday",
+     "icon": "quiet",
+     "alert": true
+    },
+    {
+     "label": "Most ordered",
+     "value": "Hamburger",
+     "sub": "622 times at $12.95",
+     "icon": "burger",
+     "alert": false
+    }
+   ],
+   "cards": [
+    {
+     "kicker": "Monthly orders",
+     "title": "Daily order volume held steady across the quarter",
+     "sub": "Total orders by month, with the average per trading day",
+     "img": "07_orders_month.png",
+     "story": "January averaged 59.5 orders per trading day, February 60.2 and March 59.4. February recorded fewer orders in total, while its daily rate was slightly higher.",
+     "alert": false,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Weekday orders",
+     "title": "Wednesday averaged 23% fewer orders than Monday",
+     "sub": "Average orders per trading day, by day of the week",
+     "img": "08_orders_day.png",
+     "story": "Monday recorded 68.1 orders and $2,001 in revenue per trading day. Wednesday recorded 52.5 orders and $1,531.",
+     "alert": true,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Hourly orders",
+     "title": "Noon and 5 p.m. were the busiest hours",
+     "sub": "Orders by hour of the day, all days combined",
+     "img": "09_orders_hour.png",
+     "story": "Noon recorded 647 orders across the quarter, followed by 623 at 5 p.m. Order volume fell to 357 at 3 p.m. Use the two peaks to review whether staffing matches demand.",
+     "alert": false,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Cuisine volume",
+     "title": "Asian dishes sold the most items, while Italian led revenue",
+     "sub": "Items ordered by cuisine, with the number of dishes on the menu",
+     "img": "10_items_cuisine.png",
+     "story": "Asian dishes sold 3,470 items. Italian and Mexican dishes sold almost the same number of items, at 2,948 and 2,945 respectively. Italian generated $49,463 in revenue, 42% more than Mexican.",
+     "alert": false,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Most ordered dishes",
+     "title": "Hamburger and Edamame were almost tied for first",
+     "sub": "Times ordered for the five most ordered dishes, with price",
+     "img": "11_most_ordered.png",
+     "story": "Hamburger was ordered 622 times and Edamame 620 times. Two of the five most-ordered dishes were sides priced under $10. Korean Beef Bowl was the only dish in the top five priced at $15 or above.",
+     "alert": false,
+     "aspect": 0.5
+    },
+    {
+     "kicker": "Price bands",
+     "title": "Dishes priced at $15 or more generated 41% of revenue",
+     "sub": "Share of items sold and share of revenue, by menu price",
+     "img": "12_price_band.png",
+     "story": "These dishes accounted for 31% of items sold. The $10 to $14.99 band accounted for the largest share of items, while dishes under $10 represented 23% of items sold and 12% of revenue.",
+     "alert": false,
+     "aspect": 0.5
+    }
+   ],
+   "where": "Restaurant orders, January to March 2023",
+   "title": "Demand was steady across the quarter, with peaks at noon and 5 p.m.",
+   "lede": "Daily orders stayed close to 60 in each month of the quarter. The bigger differences were by weekday and hour. Monday averaged 68.1 orders, while Wednesday averaged 52.5. Noon and 5 p.m. were the two busiest hours. Dishes priced from $10 to $14.99 sold the most items, while dishes priced at $15 or above generated 41% of revenue."
+  },
+  {
+   "kpis": [],
+   "cards": [],
+   "where": "Restaurant orders, January to March 2023",
+   "title": "Test a midweek lunch offer and review dish profitability before changing the menu.",
+   "lede": "",
+   "pairs": [
+    {
+     "finding": "Tuesday and Wednesday lunch averaged 10.7 orders per day.",
+     "action": "Run a four-week lunch offer on those days. Compare orders per day with the 10.7 baseline and track revenue and contribution after discounts.",
+     "alert": true
+    },
+    {
+     "finding": "Seven dishes fell below the menu benchmarks for both order volume and price.",
+     "action": "Start with Chicken Tacos, Potstickers and Chips & Guacamole, the three lowest-revenue dishes. Review ingredient cost and contribution per dish before deciding whether to change the recipe, price or menu placement.",
+     "alert": true
+    },
+    {
+     "finding": "Italian dishes made up 36% of revenue in the highest-spending orders.",
+     "action": "Feature an existing Italian dish first. Track average order value and contribution per order during the test.",
+     "alert": false
+    },
+    {
+     "finding": "Single-item orders made up 38% of all orders.",
+     "action": "Test suggesting a side or drink with a main dish. Track how often customers add one and how much it contributes per order.",
+     "alert": false
+    },
+    {
+     "finding": "Orders peaked at noon and 5 p.m., and Monday was the busiest day.",
+     "action": "Compare staffing with orders by hour and weekday to see where the busiest shifts need more cover.",
+     "alert": false
+    },
+    {
+     "finding": "137 order lines lacked a recorded menu item, including 27 orders with no identified item on any line.",
+     "action": "Check how those lines were created at the till and make sure each sale line is linked to the correct menu item.",
+     "alert": true
+    }
+   ],
+   "how": [
+    "I modelled the restaurant's order lines in DuckDB, with dimensions for date, hour and menu item. I retained lines with missing dish details and flagged them so they stayed visible in the analysis.",
+    "I built 11 SQL views and six data-quality checks, then used Python to recalculate 57 reported figures from the raw files. All 57 matched the SQL results.",
+    "I exported the model for Power BI with DAX measures and a report theme."
+   ],
+   "dogs": [
+    [
+     "Chicken Tacos",
+     "Mexican",
+     "$11.95",
+     "123",
+     "$1,470"
+    ],
+    [
+     "Potstickers",
+     "Asian",
+     "$9.00",
+     "205",
+     "$1,845"
+    ],
+    [
+     "Chips & Guacamole",
+     "Mexican",
+     "$9.00",
+     "237",
+     "$2,133"
+    ],
+    [
+     "Hot Dog",
+     "American",
+     "$9.00",
+     "257",
+     "$2,313"
+    ],
+    [
+     "Cheese Quesadillas",
+     "Mexican",
+     "$10.50",
+     "233",
+     "$2,446"
+    ],
+    [
+     "Veggie Burger",
+     "American",
+     "$10.50",
+     "238",
+     "$2,499"
+    ],
+    [
+     "California Roll",
+     "Asian",
+     "$11.95",
+     "355",
+     "$4,242"
+    ]
+   ]
+  }
+ ],
+ "model_aspect": 0.5333333333333333,
+ "icons": {
+  "money": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.8\"/><path d=\"M6 9.5v5M18 9.5v5\"/>",
+  "receipt": "<path d=\"M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z\"/><path d=\"M9 8h6M9 12h6M9 16h3\"/>",
+  "bag": "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>",
+  "star": "<path d=\"M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6-4.5-4.2 6.1-.8z\"/>",
+  "down": "<path d=\"M3 6l6 6 4-4 8 8\"/><path d=\"M15 16h6v-6\"/>",
+  "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7.5V12l3 2\"/>",
+  "plate": "<circle cx=\"13\" cy=\"12\" r=\"7.5\"/><circle cx=\"13\" cy=\"12\" r=\"4\"/><path d=\"M3 4v6M3 14v6M1.8 4v4a1.2 1.2 0 0 0 2.4 0V4\"/>",
+  "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>",
+  "quiet": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4M9 15h6\"/>",
+  "burger": "<path d=\"M4 11a8 6 0 0 1 16 0z\"/><path d=\"M3.5 14.5h17\"/><path d=\"M5 18h14a1.5 1.5 0 0 1-1.5 2h-11A1.5 1.5 0 0 1 5 18z\"/>",
+  "daily": "<path d=\"M4 20V10M10 20V5M16 20v-7M22 20H2\"/>"
+ },
+ "footers": [
+  "Source: restaurant order records, 12,234 order lines and a 32 dish menu. Every figure is reconciled between SQL and the raw files.",
+  "Orders were recorded on all 90 days of the quarter; the quarter has 12 Saturdays and 13 of every other weekday. Hours are the hour the order was placed.",
+  "Menu benchmarks are the median dish: 362 orders and $13.95. Lunch is 11 a.m. to 2 p.m. Monthly figures are on page 2."
+ ]
+}

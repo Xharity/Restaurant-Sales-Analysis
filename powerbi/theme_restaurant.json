@@ -1,0 +1,15 @@
+{
+  "name": "Restaurant Menu and Sales Analytics",
+  "dataColors": ["#2F5233", "#A9C29F", "#C8432F", "#6E8F62", "#DCE7D6"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A1F",
+  "tableAccent": "#2F5233",
+  "good": "#2F5233",
+  "neutral": "#A9C29F",
+  "bad": "#C8432F",
+  "textClasses": {
+    "title":  { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#1F2A1F" },
+    "label":  { "fontFace": "Segoe UI", "fontSize": 10, "color": "#1F2A1F" },
+    "callout":{ "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#2F5233" }
+  }
+}
